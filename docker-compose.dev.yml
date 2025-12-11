@@ -1,0 +1,141 @@
+version: '3.8'
+
+services:
+  # MySQL Database
+  mysql:
+    image: mysql:8.0
+    container_name: quickride-mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: rootpassword
+      MYSQL_DATABASE: quickride
+      MYSQL_USER: quickride_user
+      MYSQL_PASSWORD: quickride_pass
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+      - ./scripts/init-database.sh:/docker-entrypoint-initdb.d/init.sh
+    networks:
+      - quickride-network
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # Redis Cache
+  redis:
+    image: redis:7-alpine
+    container_name: quickride-redis
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    networks:
+      - quickride-network
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # Kafka (using Confluent Platform)
+  zookeeper:
+    image: confluentinc/cp-zookeeper:7.5.0
+    container_name: quickride-zookeeper
+    environment:
+      ZOOKEEPER_CLIENT_PORT: 2181
+      ZOOKEEPER_TICK_TIME: 2000
+    networks:
+      - quickride-network
+
+  kafka:
+    image: confluentinc/cp-kafka:7.5.0
+    container_name: quickride-kafka
+    depends_on:
+      - zookeeper
+    ports:
+      - "9092:9092"
+    environment:
+      KAFKA_BROKER_ID: 1
+      KAFKA_ZOOKEEPER_CONNECT: zookeeper:2181
+      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://localhost:9092
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
+      KAFKA_AUTO_CREATE_TOPICS_ENABLE: "true"
+    networks:
+      - quickride-network
+    healthcheck:
+      test: ["CMD", "kafka-broker-api-versions", "--bootstrap-server", "localhost:9092"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+
+  # API Gateway
+  api-gateway:
+    build:
+      context: ./backend/api-gateway
+      dockerfile: Dockerfile
+    container_name: quickride-api-gateway
+    ports:
+      - "8080:8080"
+    environment:
+      SPRING_PROFILES_ACTIVE: dev
+      AUTH_SERVICE_URL: http://auth-service:8081
+      USER_SERVICE_URL: http://user-service:8082
+      RIDE_SERVICE_URL: http://ride-service:8083
+      MATCHING_SERVICE_URL: http://matching-service:8084
+      PRICING_SERVICE_URL: http://pricing-service:8000
+    depends_on:
+      - redis
+      - kafka
+    networks:
+      - quickride-network
+
+  # Auth Service
+  auth-service:
+    build:
+      context: ./backend/auth-service
+      dockerfile: Dockerfile
+    container_name: quickride-auth-service
+    ports:
+      - "8081:8081"
+    environment:
+      SPRING_PROFILES_ACTIVE: dev
+      SPRING_DATASOURCE_URL: jdbc:mysql://mysql:3306/quickride
+      SPRING_DATASOURCE_USERNAME: quickride_user
+      SPRING_DATASOURCE_PASSWORD: quickride_pass
+      REDIS_HOST: redis
+      REDIS_PORT: 6379
+      JWT_SECRET: your-secret-key-change-in-production
+    depends_on:
+      mysql:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    networks:
+      - quickride-network
+
+  # Pricing Service (FastAPI)
+  pricing-service:
+    build:
+      context: ./backend/pricing-service
+      dockerfile: Dockerfile
+    container_name: quickride-pricing-service
+    ports:
+      - "8000:8000"
+    environment:
+      REDIS_HOST: redis
+      REDIS_PORT: 6379
+      MAPBOX_API_KEY: ${MAPBOX_API_KEY}
+    depends_on:
+      - redis
+    networks:
+      - quickride-network
+
+networks:
+  quickride-network:
+    driver: bridge
+
+volumes:
+  mysql_data:
+  redis_data:

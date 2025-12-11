@@ -1,0 +1,6 @@
+aws_region  = "us-east-1"
+environment = "production"
+
+# Database credentials - replace with actual values
+db_username = "quickride_admin"
+db_password = "CHANGE_ME_STRONG_PASSWORD"

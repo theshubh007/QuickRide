@@ -1,0 +1,172 @@
+.ride-history-page {
+  min-height: 100vh;
+  background-color: #f5f5f5;
+}
+
+.ride-history-container {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 24px;
+}
+
+.ride-history-container h1 {
+  font-size: 32px;
+  color: #333;
+  margin-bottom: 24px;
+}
+
+.empty-state {
+  background: white;
+  padding: 60px 20px;
+  border-radius: 12px;
+  text-align: center;
+}
+
+.empty-state p {
+  font-size: 18px;
+  color: #333;
+  margin-bottom: 8px;
+}
+
+.empty-subtitle {
+  font-size: 14px;
+  color: #6b7280;
+}
+
+.rides-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.ride-card {
+  background: white;
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.ride-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.ride-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.ride-date {
+  font-size: 14px;
+  color: #6b7280;
+}
+
+.status-badge {
+  padding: 4px 12px;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 600;
+  color: white;
+  text-transform: uppercase;
+}
+
+.ride-locations {
+  margin-bottom: 16px;
+}
+
+.location-item {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+}
+
+.location-icon {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  margin-top: 4px;
+  flex-shrink: 0;
+}
+
+.location-icon.pickup {
+  color: #667eea;
+}
+
+.location-icon.dropoff {
+  color: #764ba2;
+}
+
+.location-text {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.location-label {
+  font-size: 12px;
+  color: #6b7280;
+  font-weight: 500;
+}
+
+.location-address {
+  font-size: 14px;
+  color: #333;
+}
+
+.location-divider {
+  width: 2px;
+  height: 16px;
+  background-color: #e5e7eb;
+  margin-left: 5px;
+  margin-top: 4px;
+  margin-bottom: 4px;
+}
+
+.ride-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 16px;
+  border-top: 1px solid #e5e7eb;
+}
+
+.ride-id {
+  font-size: 12px;
+  color: #6b7280;
+  font-family: monospace;
+}
+
+.ride-fare {
+  font-size: 18px;
+  font-weight: 600;
+  color: #667eea;
+}
+
+.loading-spinner {
+  text-align: center;
+  padding: 40px;
+  color: #6b7280;
+}
+
+.load-more-button {
+  width: 100%;
+  padding: 14px;
+  background: white;
+  color: #667eea;
+  border: 2px solid #667eea;
+  border-radius: 6px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  margin-top: 16px;
+  transition: background 0.2s, color 0.2s;
+}
+
+.load-more-button:hover {
+  background: #667eea;
+  color: white;
+}

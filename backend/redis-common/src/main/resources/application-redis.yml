@@ -1,0 +1,42 @@
+# Redis Configuration Template
+# Include this in your service's application.yml or use as a profile
+
+spring:
+  data:
+    redis:
+      # Redis server connection
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6379}
+      password: ${REDIS_PASSWORD:}
+      
+      # Connection timeout
+      timeout: 3000
+      
+      # Lettuce client configuration
+      lettuce:
+        pool:
+          # Maximum number of connections in the pool
+          max-active: 20
+          
+          # Maximum number of idle connections in the pool
+          max-idle: 10
+          
+          # Minimum number of idle connections to maintain
+          min-idle: 5
+          
+          # Maximum time to wait for a connection (milliseconds)
+          max-wait: 2000
+          
+          # Enable connection validation
+          test-on-borrow: true
+          test-on-return: true
+          test-while-idle: true
+        
+        # Shutdown timeout
+        shutdown-timeout: 100ms
+
+# Logging configuration for Redis operations
+logging:
+  level:
+    com.quickride.redis: DEBUG
+    org.springframework.data.redis: INFO

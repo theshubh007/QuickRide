@@ -1,0 +1,156 @@
+.ride-request-notification {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  border-radius: 16px;
+  padding: 32px;
+  margin-bottom: 32px;
+  box-shadow: 0 8px 24px rgba(102, 126, 234, 0.3);
+  animation: slideIn 0.5s ease-out;
+}
+
+@keyframes slideIn {
+  from {
+    transform: translateY(-20px);
+    opacity: 0;
+  }
+
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.notification-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+}
+
+.notification-header h2 {
+  color: white;
+  font-size: 28px;
+  margin: 0;
+}
+
+.countdown {
+  background: rgba(255, 255, 255, 0.2);
+  color: white;
+  padding: 12px 24px;
+  border-radius: 12px;
+  font-size: 24px;
+  font-weight: 700;
+  min-width: 80px;
+  text-align: center;
+  backdrop-filter: blur(10px);
+}
+
+.countdown.urgent {
+  background: #f44336;
+  animation: pulse-urgent 1s infinite;
+}
+
+@keyframes pulse-urgent {
+
+  0%,
+  100% {
+    transform: scale(1);
+  }
+
+  50% {
+    transform: scale(1.05);
+  }
+}
+
+.ride-details {
+  background: white;
+  border-radius: 12px;
+  padding: 24px;
+  margin-bottom: 24px;
+}
+
+.detail-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 12px 0;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.detail-row:last-child {
+  border-bottom: none;
+}
+
+.detail-row .label {
+  font-weight: 600;
+  color: #666;
+}
+
+.detail-row .value {
+  color: #333;
+  text-align: right;
+  max-width: 60%;
+}
+
+.detail-row .value.fare {
+  color: #4CAF50;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.action-buttons {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.action-buttons .btn {
+  padding: 16px;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.action-buttons .btn-primary {
+  background-color: #4CAF50;
+}
+
+.action-buttons .btn-primary:hover:not(:disabled) {
+  background-color: #45a049;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(76, 175, 80, 0.4);
+}
+
+.action-buttons .btn-secondary {
+  background-color: #f44336;
+}
+
+.action-buttons .btn-secondary:hover:not(:disabled) {
+  background-color: #da190b;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(244, 67, 54, 0.4);
+}
+
+@media (max-width: 768px) {
+  .ride-request-notification {
+    padding: 24px;
+  }
+
+  .notification-header {
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .notification-header h2 {
+    font-size: 24px;
+  }
+
+  .countdown {
+    width: 100%;
+  }
+
+  .detail-row .value {
+    max-width: 50%;
+  }
+
+  .action-buttons {
+    grid-template-columns: 1fr;
+  }
+}

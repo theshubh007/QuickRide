@@ -1,0 +1,7 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: quickride
+  labels:
+    name: quickride
+    environment: production

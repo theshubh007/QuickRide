@@ -1,0 +1,33 @@
+{
+  "version": 2,
+  "rules": [
+    {
+      "description": "Health check endpoints",
+      "host": "*",
+      "http_method": "*",
+      "url_path": "/actuator/health*",
+      "fixed_target": 0,
+      "rate": 0.0
+    },
+    {
+      "description": "High priority API endpoints",
+      "host": "*",
+      "http_method": "*",
+      "url_path": "/api/v1/rides*",
+      "fixed_target": 1,
+      "rate": 0.5
+    },
+    {
+      "description": "Default sampling rule",
+      "host": "*",
+      "http_method": "*",
+      "url_path": "*",
+      "fixed_target": 1,
+      "rate": 0.1
+    }
+  ],
+  "default": {
+    "fixed_target": 1,
+    "rate": 0.1
+  }
+}

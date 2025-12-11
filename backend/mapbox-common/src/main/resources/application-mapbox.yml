@@ -1,0 +1,10 @@
+mapbox:
+  api:
+    key: ${MAPBOX_API_KEY:}
+    base-url: https://api.mapbox.com
+    geocoding-url: ${mapbox.api.base-url}/geocoding/v5/mapbox.places
+    directions-url: ${mapbox.api.base-url}/directions/v5/mapbox/driving
+    timeout: 5000
+    retry:
+      max-attempts: 2
+      delay: 500
